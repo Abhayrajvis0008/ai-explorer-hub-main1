@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}NeuralHub{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}" />
+  <script src="https://unpkg.com/lucide@0.462.0/dist/umd/lucide.min.js" defer></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="min-h-screen flex flex-col bg-background text-foreground antialiased">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="fixed top-20 left-1/2 -translate-x-1/2 z-[60] w-[90%] max-w-md space-y-2">
+        {% for category, message in messages %}
+          <div class="rounded-lg border px-4 py-3 text-sm {% if category == 'error' %}border-destructive/50 bg-destructive/10 text-destructive{% else %}border-border bg-card text-foreground{% endif %}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+  {% include "partials/navbar.html" %}
+  <main class="pt-16 flex-1">{% block content %}{% endblock %}</main>
+  {% include "partials/footer.html" %}
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.lucide) lucide.createIcons();
+      var t = document.getElementById("nav-toggle");
+      var m = document.getElementById("mobile-nav");
+      if (t && m) {
+        t.addEventListener("click", function () {
+          m.classList.toggle("hidden");
+          var open = !m.classList.contains("hidden");
+          t.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+      }
+    });
+  </script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

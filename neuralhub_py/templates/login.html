@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Login — NeuralHub{% endblock %}
+{% block content %}
+<section class="py-20 flex items-center justify-center min-h-[calc(100vh-4rem)]">
+  <div class="w-full max-w-md mx-auto px-4">
+    <div class="text-center mb-8">
+      <i data-lucide="brain" class="h-10 w-10 text-primary mx-auto mb-3"></i>
+      <h1 class="font-display text-3xl font-bold">Welcome Back</h1>
+      <p class="text-muted-foreground mt-2">Login to your NeuralHub account</p>
+    </div>
+    <form id="login-form" method="post" action="{{ url_for('login') }}" class="space-y-4 p-6 rounded-xl bg-card border border-border">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+      <div class="space-y-2">
+        <label class="text-sm font-medium" for="email">Email</label>
+        <div class="relative">
+          <i data-lucide="mail" class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none"></i>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required class="flex h-10 w-full rounded-md border border-input pl-10 pr-3 py-2 text-sm bg-secondary border-border ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
+        </div>
+      </div>
+      <div class="space-y-2">
+        <label class="text-sm font-medium" for="password">Password</label>
+        <div class="relative">
+          <i data-lucide="lock" class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none"></i>
+          <input id="password" name="password" type="password" placeholder="••••••••" required class="flex h-10 w-full rounded-md border border-input pl-10 pr-3 py-2 text-sm bg-secondary border-border ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
+        </div>
+      </div>
+      <button type="submit" class="w-full inline-flex items-center justify-center rounded-md text-sm font-medium h-10 px-4 bg-primary text-primary-foreground hover:bg-primary/90">
+        Login
+      </button>
+      <p class="text-center text-sm text-muted-foreground">
+        Don't have an account?
+        <a href="{{ url_for('register') }}" class="text-primary hover:underline">Register</a>
+      </p>
+    </form>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var form = document.getElementById("login-form");
+    var emailEl = document.getElementById("email");
+    var passwordEl = document.getElementById("password");
+    if (!form || !emailEl || !passwordEl) return;
+
+    var raw = localStorage.getItem("neuralhub_registered_user");
+    if (raw) {
+      try {
+        var saved = JSON.parse(raw);
+        if (saved && saved.email && !emailEl.value) {
+          emailEl.value = saved.email;
+        }
+      } catch (_e) {}
+    }
+
+    form.addEventListener("submit", function () {
+      var rawSaved = localStorage.getItem("neuralhub_registered_user");
+      if (!rawSaved) return;
+      try {
+        var savedUser = JSON.parse(rawSaved);
+        if (!savedUser || !savedUser.email) return;
+        if (savedUser.email.trim().toLowerCase() === emailEl.value.trim().toLowerCase()) {
+          passwordEl.setCustomValidity(
+            savedUser.password === passwordEl.value ? "" : "Password does not match registered password."
+          );
+        } else {
+          passwordEl.setCustomValidity("");
+        }
+      } catch (_e) {
+        passwordEl.setCustomValidity("");
+      }
+    });
+
+    passwordEl.addEventListener("input", function () {
+      passwordEl.setCustomValidity("");
+    });
+  });
+</script>
+{% endblock %}

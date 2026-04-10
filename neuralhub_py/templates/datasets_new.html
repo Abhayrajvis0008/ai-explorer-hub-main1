@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Add dataset — NeuralHub{% endblock %}
+{% block content %}
+<section class="py-20">
+  <div class="container mx-auto px-4 max-w-lg">
+    <h1 class="font-display text-3xl font-bold mb-2">Add your dataset</h1>
+    <p class="text-muted-foreground text-sm mb-8">Large dataset support: CSV upload se rows/cols/size auto-calculate hota hai aur preview table ban jata hai.</p>
+    <form method="post" enctype="multipart/form-data" class="space-y-4 p-6 rounded-xl bg-card border border-border">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+      <div class="space-y-2">
+        <label class="text-sm font-medium" for="name">Dataset name</label>
+        <input id="name" name="name" required class="flex h-10 w-full rounded-md border border-input px-3 py-2 text-sm bg-secondary border-border" />
+      </div>
+      <div class="space-y-2">
+        <label class="text-sm font-medium" for="desc">Description</label>
+        <textarea id="desc" name="desc" required rows="3" class="flex w-full rounded-md border border-input px-3 py-2 text-sm bg-secondary border-border"></textarea>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="space-y-2">
+          <label class="text-sm font-medium" for="type">Type</label>
+          <select id="type" name="type" class="flex h-10 w-full rounded-md border border-input px-2 text-sm bg-secondary border-border">
+            {% for t in builtin_types %}
+            <option value="{{ t }}">{{ t }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="space-y-2">
+          <label class="text-sm font-medium" for="size">Size label</label>
+          <input id="size" name="size" class="flex h-10 w-full rounded-md border border-input px-3 py-2 text-sm bg-secondary border-border" placeholder="e.g. 120 KB" />
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="space-y-2">
+          <label class="text-sm font-medium" for="rows">Rows (text)</label>
+          <input id="rows" name="rows" class="flex h-10 w-full rounded-md border border-input px-3 py-2 text-sm bg-secondary border-border" placeholder="e.g. 1,000" />
+        </div>
+        <div class="space-y-2">
+          <label class="text-sm font-medium" for="cols">Columns (number)</label>
+          <input id="cols" name="cols" type="number" min="0" class="flex h-10 w-full rounded-md border border-input px-3 py-2 text-sm bg-secondary border-border" value="0" />
+        </div>
+      </div>
+      <div class="space-y-2">
+        <label class="text-sm font-medium" for="dataset_file">Upload dataset CSV</label>
+        <input id="dataset_file" name="dataset_file" type="file" accept=".csv" class="flex h-10 w-full rounded-md border border-input px-3 py-2 text-sm bg-secondary border-border file:mr-3 file:border-0 file:bg-primary/15 file:text-primary file:px-2 file:py-1 file:rounded" />
+        <p class="text-xs text-muted-foreground">Recommended for large datasets. Upload karne par rows/cols/size auto aa jayega.</p>
+      </div>
+      <div class="space-y-2">
+        <label class="text-sm font-medium" for="preview_csv">Preview CSV (manual fallback)</label>
+        <p class="text-xs text-muted-foreground">Comma-separated, one row per line. Example: <code class="text-foreground">name,score</code> then <code class="text-foreground">a,1</code></p>
+        <textarea id="preview_csv" name="preview_csv" rows="4" class="font-mono text-xs flex w-full rounded-md border border-input px-3 py-2 bg-secondary border-border"></textarea>
+      </div>
+      <div class="flex gap-3 pt-2">
+        <button type="submit" class="inline-flex items-center justify-center rounded-md text-sm font-medium h-10 px-4 bg-primary text-primary-foreground hover:bg-primary/90">Save dataset</button>
+        <a href="{{ url_for('datasets') }}" class="inline-flex items-center justify-center rounded-md border border-input px-4 text-sm h-10">Cancel</a>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

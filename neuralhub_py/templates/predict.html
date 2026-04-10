@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% block title %}Predict — NeuralHub{% endblock %}
+{% block content %}
+<section class="py-20">
+  <div class="container mx-auto px-4 max-w-2xl">
+    <div class="text-center mb-10">
+      <h1 class="font-display text-4xl font-bold mb-3">Run a prediction</h1>
+      <p class="text-muted-foreground text-sm max-w-lg mx-auto">
+        Select a model, enter feature values, then press Predict to see the output.
+      </p>
+    </div>
+
+    <div class="mb-10 p-5 rounded-xl bg-card border border-border">
+      <p class="text-xs uppercase tracking-wide text-muted-foreground mb-3">Flow</p>
+      <ol class="text-sm space-y-2 list-decimal list-inside text-foreground">
+        <li>User selects a model from the list.</li>
+        <li>User enters input values (comma-separated numbers; count must match the model).</li>
+        <li>User clicks <strong class="text-primary">Predict</strong>.</li>
+        <li>Result appears below.</li>
+      </ol>
+    </div>
+
+    <div class="p-6 rounded-xl bg-card border border-border space-y-5">
+      <div class="space-y-2">
+        <label class="text-sm font-medium" for="model-select">Model</label>
+        <select id="model-select" class="flex h-10 w-full rounded-md border border-input px-3 text-sm bg-secondary border-border">
+          <option value="">— Select model —</option>
+          {% for m in models %}
+          <option value="{{ m.id }}">{{ m.name }} ({{ m.category }})</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div id="meta-box" class="hidden text-xs text-muted-foreground p-3 rounded-lg bg-secondary/80 border border-border"></div>
+
+      <div class="space-y-2">
+        <label class="text-sm font-medium" for="features-input">Input values</label>
+        <textarea id="features-input" rows="3" class="font-mono text-sm w-full rounded-md border border-input px-3 py-2 bg-secondary border-border" placeholder="e.g. 0.5, 1.2, -0.3, ..."></textarea>
+        <p class="text-xs text-muted-foreground">Comma or space separated numbers. Count must match “features required” above.</p>
+      </div>
+
+      <button type="button" id="predict-btn" class="w-full inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium h-10 px-4 bg-primary text-primary-foreground hover:bg-primary/90">
+        <i data-lucide="zap" class="h-4 w-4"></i> Predict
+      </button>
+
+      <div id="result-box" class="hidden p-4 rounded-lg border border-border bg-secondary/50">
+        <p class="text-xs uppercase tracking-wide text-muted-foreground mb-1">Result</p>
+        <p id="result-text" class="text-sm font-mono text-foreground whitespace-pre-wrap"></p>
+      </div>
+
+      <p id="error-text" class="hidden text-sm text-destructive"></p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var sel = document.getElementById("model-select");
+    var metaBox = document.getElementById("meta-box");
+    var feat = document.getElementById("features-input");
+    var btn = document.getElementById("predict-btn");
+    var resultBox = document.getElementById("result-box");
+    var resultText = document.getElementById("result-text");
+    var errEl = document.getElementById("error-text");
+
+    function showErr(msg) {
+      errEl.textContent = msg || "";
+      errEl.classList.toggle("hidden", !msg);
+      if (msg) resultBox.classList.add("hidden");
+    }
+
+    function loadMeta() {
+      var id = sel.value;
+      metaBox.classList.add("hidden");
+      showErr("");
+      if (!id) return;
+      fetch("/api/models/" + id + "/predict-meta", { headers: { Accept: "application/json" } })
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          if (data.error) {
+            metaBox.textContent = data.error;
+            metaBox.classList.remove("hidden");
+            return;
+          }
+          var lines = [];
+          lines.push("Model: " + (data.name || "") + " · " + (data.category || ""));
+          if (data.trained && data.n_features != null) {
+            lines.push("Features required: " + data.n_features + " numbers · kind: " + (data.kind || "—"));
+          } else {
+            lines.push("⚠ " + (data.message || "Model not ready for custom input."));
+          }
+          metaBox.innerHTML = lines.join("<br/>");
+          metaBox.classList.remove("hidden");
+        })
+        .catch(function () {
+          metaBox.textContent = "Could not load model info.";
+          metaBox.classList.remove("hidden");
+        });
+    }
+
+    sel.addEventListener("change", loadMeta);
+
+    btn.addEventListener("click", function () {
+      var id = sel.value;
+      showErr("");
+      resultBox.classList.add("hidden");
+      if (!id) {
+        showErr("Please select a model.");
+        return;
+      }
+      var raw = feat.value.trim();
+      if (!raw) {
+        showErr("Enter feature values.");
+        return;
+      }
+      btn.disabled = true;
+      fetch("/api/models/" + id + "/predict-input", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ features: raw }),
+      })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, body: j }; }); })
+        .then(function (x) {
+          if (!x.ok) {
+            showErr(x.body.error || "Request failed");
+            return;
+          }
+          resultText.textContent = x.body.result || "";
+          resultBox.classList.remove("hidden");
+        })
+        .catch(function () {
+          showErr("Network error.");
+        })
+        .finally(function () {
+          btn.disabled = false;
+          if (window.lucide) lucide.createIcons();
+        });
+    });
+  });
+</script>
+{% endblock %}

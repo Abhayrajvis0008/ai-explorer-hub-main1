@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Register — NeuralHub{% endblock %}
+{% block content %}
+<section class="py-20 flex items-center justify-center min-h-[calc(100vh-4rem)]">
+  <div class="w-full max-w-md mx-auto px-4">
+    <div class="text-center mb-8">
+      <i data-lucide="brain" class="h-10 w-10 text-primary mx-auto mb-3"></i>
+      <h1 class="font-display text-3xl font-bold">Create Account</h1>
+      <p class="text-muted-foreground mt-2">Join NeuralHub and start building</p>
+    </div>
+    <form id="register-form" method="post" action="{{ url_for('register') }}" class="space-y-4 p-6 rounded-xl bg-card border border-border">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}" />
+      <div class="space-y-2">
+        <label class="text-sm font-medium" for="name">Full Name</label>
+        <div class="relative">
+          <i data-lucide="user" class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none"></i>
+          <input id="name" name="name" type="text" placeholder="Your name" required class="flex h-10 w-full rounded-md border border-input pl-10 pr-3 py-2 text-sm bg-secondary border-border ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
+        </div>
+      </div>
+      <div class="space-y-2">
+        <label class="text-sm font-medium" for="email">Email</label>
+        <div class="relative">
+          <i data-lucide="mail" class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none"></i>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required class="flex h-10 w-full rounded-md border border-input pl-10 pr-3 py-2 text-sm bg-secondary border-border ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
+        </div>
+      </div>
+      <div class="space-y-2">
+        <label class="text-sm font-medium" for="password">Password</label>
+        <div class="relative">
+          <i data-lucide="lock" class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none"></i>
+          <input id="password" name="password" type="password" placeholder="••••••••" required minlength="6" class="flex h-10 w-full rounded-md border border-input pl-10 pr-3 py-2 text-sm bg-secondary border-border ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" />
+        </div>
+      </div>
+      <button type="submit" class="w-full inline-flex items-center justify-center rounded-md text-sm font-medium h-10 px-4 bg-primary text-primary-foreground hover:bg-primary/90">
+        Create Account
+      </button>
+      <p class="text-center text-sm text-muted-foreground">
+        Already have an account?
+        <a href="{{ url_for('login') }}" class="text-primary hover:underline">Login</a>
+      </p>
+    </form>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var form = document.getElementById("register-form");
+    if (!form) return;
+    form.addEventListener("submit", function () {
+      var name = document.getElementById("name");
+      var email = document.getElementById("email");
+      var password = document.getElementById("password");
+      if (!email || !password) return;
+      var payload = {
+        name: name ? name.value : "",
+        email: email.value.trim(),
+        password: password.value
+      };
+      localStorage.setItem("neuralhub_registered_user", JSON.stringify(payload));
+    });
+  });
+</script>
+{% endblock %}

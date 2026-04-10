@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — NeuralHub{% endblock %}
+{% block content %}
+<section class="py-16 lg:py-20">
+  <div class="container mx-auto px-4 max-w-6xl">
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8">
+      <div>
+        <h1 class="font-display text-3xl font-bold">Dashboard</h1>
+        <p class="text-sm text-muted-foreground mt-1">
+          Live stats and activity for your account. Train CSV runs and predictions update here automatically.
+        </p>
+      </div>
+      <a href="{{ url_for('train_csv_page') }}" class="inline-flex items-center gap-2 rounded-lg bg-primary text-primary-foreground px-4 py-2 text-sm font-medium hover:opacity-90 shrink-0">
+        <i data-lucide="upload" class="h-4 w-4"></i> Train CSV
+      </a>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-8">
+      <div class="p-4 sm:p-5 rounded-xl bg-card border border-border">
+        <i data-lucide="brain" class="h-6 w-6 text-primary mb-2"></i>
+        <p class="font-display text-2xl font-bold">{{ stat_models }}</p>
+        <p class="text-sm text-muted-foreground">Your catalog models</p>
+      </div>
+      <div class="p-4 sm:p-5 rounded-xl bg-card border border-border">
+        <i data-lucide="database" class="h-6 w-6 text-primary mb-2"></i>
+        <p class="font-display text-2xl font-bold">{{ stat_datasets }}</p>
+        <p class="text-sm text-muted-foreground">Your datasets</p>
+      </div>
+      <div class="p-4 sm:p-5 rounded-xl bg-card border border-border">
+        <i data-lucide="trophy" class="h-6 w-6 text-primary mb-2"></i>
+        <p class="font-display text-2xl font-bold">{{ stat_competitions }}</p>
+        <p class="text-sm text-muted-foreground">Competitions</p>
+      </div>
+      <div class="p-4 sm:p-5 rounded-xl bg-card border border-border">
+        <i data-lucide="circle-check" class="h-6 w-6 text-primary mb-2"></i>
+        <p class="font-display text-2xl font-bold">{{ stat_predictions }}</p>
+        <p class="text-sm text-muted-foreground">Predictions logged</p>
+      </div>
+    </div>
+
+    {% if train_csv_sessions %}
+    <p class="text-sm text-muted-foreground mb-6 flex flex-wrap items-center gap-x-3 gap-y-1">
+      <span class="inline-flex items-center gap-1.5 rounded-md bg-secondary px-2 py-1 text-foreground">
+        <i data-lucide="table" class="h-3.5 w-3.5 text-primary"></i>
+        <strong>{{ train_csv_sessions }}</strong> CSV training run{% if train_csv_sessions != 1 %}s{% endif %} in your recent activity
+      </span>
+    </p>
+    {% endif %}
+
+    <div class="grid lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-2 space-y-6">
+        <div class="rounded-xl bg-card border border-border p-5 sm:p-6">
+          <h2 class="font-display text-lg font-semibold mb-1 flex items-center gap-2">
+            <i data-lucide="activity" class="h-5 w-5 text-primary"></i> Activity
+          </h2>
+          <p class="text-xs text-muted-foreground mb-4">Training metrics, CSV predictions, uploads, and model runs.</p>
+          {% if activity_items %}
+          <div class="space-y-3 max-h-[540px] overflow-y-auto pr-1 -mr-1">
+            {% for item in activity_items %}
+            <div class="rounded-lg border border-border/80 bg-secondary/40 p-3 sm:p-4">
+              <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="font-medium text-sm leading-snug">{{ item.title }}</p>
+                  <p class="text-xs text-muted-foreground flex items-center gap-1 mt-1">
+                    <i data-lucide="clock" class="h-3 w-3 shrink-0"></i>{{ item.when }}
+                    {% if item.kind %}<span class="text-[10px] uppercase tracking-wide opacity-70">· {{ item.kind }}</span>{% endif %}
+                  </p>
+                </div>
+                <span class="text-xs font-mono text-primary bg-primary/10 px-2 py-1 rounded self-start whitespace-nowrap">{{ item.badge }}</span>
+              </div>
+              {% if item.details %}
+              <ul class="mt-3 space-y-1 text-xs text-muted-foreground border-t border-border/60 pt-3">
+                {% for line in item.details %}
+                <li class="leading-relaxed">{{ line }}</li>
+                {% endfor %}
+              </ul>
+              {% endif %}
+            </div>
+            {% endfor %}
+          </div>
+          {% else %}
+          <div class="rounded-lg border border-dashed border-border bg-secondary/20 p-8 text-center text-sm text-muted-foreground">
+            <p class="mb-3">No activity yet for this account.</p>
+            <a href="{{ url_for('train_csv_page') }}" class="text-primary font-medium hover:underline">Train a CSV model</a>
+            <span class="text-muted-foreground"> or </span>
+            <a href="{{ url_for('models_new') }}" class="text-primary font-medium hover:underline">upload a model</a>.
+          </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="space-y-6">
+        <div class="rounded-xl bg-card border border-border p-5">
+          <h2 class="font-display text-base font-semibold mb-3 flex items-center gap-2">
+            <i data-lucide="brain" class="h-4 w-4 text-primary"></i> Your models
+          </h2>
+          {% if my_models %}
+          <ul class="space-y-2 text-sm">
+            {% for m in my_models|sort(attribute='id', reverse=true) %}
+            <li class="flex items-start justify-between gap-2 rounded-lg bg-secondary/50 px-3 py-2">
+              <div class="min-w-0">
+                <p class="font-medium truncate">{{ m.name }}</p>
+                <p class="text-xs text-muted-foreground">{{ m.category or 'Custom' }} · id {{ m.id }}</p>
+              </div>
+            </li>
+            {% endfor %}
+          </ul>
+          <a href="{{ url_for('models') }}" class="inline-block mt-3 text-xs text-primary hover:underline">Open models catalog →</a>
+          {% else %}
+          <p class="text-sm text-muted-foreground">No uploaded models.</p>
+          <a href="{{ url_for('models_new') }}" class="inline-block mt-2 text-sm text-primary hover:underline">Add a model</a>
+          {% endif %}
+        </div>
+
+        <div class="rounded-xl bg-card border border-border p-5">
+          <h2 class="font-display text-base font-semibold mb-3 flex items-center gap-2">
+            <i data-lucide="database" class="h-4 w-4 text-primary"></i> Your datasets
+          </h2>
+          {% if my_datasets %}
+          <ul class="space-y-2 text-sm">
+            {% for d in my_datasets|sort(attribute='id', reverse=true) %}
+            <li class="flex items-start justify-between gap-2 rounded-lg bg-secondary/50 px-3 py-2">
+              <div class="min-w-0">
+                <p class="font-medium truncate">{{ d.name }}</p>
+                <p class="text-xs text-muted-foreground">{{ d.rows or '—' }} rows · id {{ d.id }}</p>
+              </div>
+              <a href="{{ url_for('dataset_download', dataset_id=d.id) }}" class="text-xs text-primary shrink-0 hover:underline" title="Download sample CSV">CSV</a>
+            </li>
+            {% endfor %}
+          </ul>
+          <a href="{{ url_for('datasets') }}" class="inline-block mt-3 text-xs text-primary hover:underline">Open datasets →</a>
+          {% else %}
+          <p class="text-sm text-muted-foreground">No uploaded datasets.</p>
+          <a href="{{ url_for('datasets_new') }}" class="inline-block mt-2 text-sm text-primary hover:underline">Add a dataset</a>
+          {% endif %}
+        </div>
+
+        <div class="rounded-xl bg-card border border-border p-5">
+          <h2 class="font-display text-base font-semibold mb-2">Shortcuts</h2>
+          <ul class="text-sm space-y-2 text-primary">
+            <li><a href="{{ url_for('predict_page') }}" class="hover:underline">Predict with catalog models</a></li>
+            <li><a href="{{ url_for('competitions') }}" class="hover:underline">Competitions</a></li>
+            <li><a href="{{ url_for('train_csv_page') }}" class="hover:underline">Train CSV</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,1490 @@
+[
+  {
+    "id": 1,
+    "name": "House Prices",
+    "desc": "Real estate data with features like area, bedrooms, and location.",
+    "rows": "3,000",
+    "cols": 20,
+    "type": "Regression",
+    "size": "800 KB",
+    "preview": [
+      [
+        "Area",
+        "Beds",
+        "Price"
+      ],
+      [
+        "1200",
+        "3",
+        "$250K"
+      ],
+      [
+        "800",
+        "2",
+        "$180K"
+      ],
+      [
+        "2000",
+        "4",
+        "$420K"
+      ]
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Titanic Survival",
+    "desc": "Passenger data from the Titanic for survival prediction.",
+    "rows": "891",
+    "cols": 12,
+    "type": "Classification",
+    "size": "60 KB",
+    "preview": [
+      [
+        "Name",
+        "Age",
+        "Survived"
+      ],
+      [
+        "John",
+        "29",
+        "Yes"
+      ],
+      [
+        "Mary",
+        "35",
+        "No"
+      ],
+      [
+        "Ali",
+        "22",
+        "Yes"
+      ]
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Iris Dataset",
+    "desc": "Classic flower classification with 4 features and 3 species.",
+    "rows": "150",
+    "cols": 5,
+    "type": "Classification",
+    "size": "5 KB",
+    "preview": [
+      [
+        "SepalLen",
+        "SepalWid",
+        "Species"
+      ],
+      [
+        "5.1",
+        "3.5",
+        "Setosa"
+      ],
+      [
+        "7.0",
+        "3.2",
+        "Versicolor"
+      ],
+      [
+        "6.3",
+        "3.3",
+        "Virginica"
+      ]
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Customer Churn",
+    "desc": "Telecom customer data to predict churn behavior.",
+    "rows": "7,000",
+    "cols": 18,
+    "type": "Classification",
+    "size": "1.8 MB",
+    "preview": [
+      [
+        "Customer",
+        "Tenure",
+        "Churn"
+      ],
+      [
+        "C001",
+        "24",
+        "No"
+      ],
+      [
+        "C002",
+        "3",
+        "Yes"
+      ],
+      [
+        "C003",
+        "48",
+        "No"
+      ]
+    ]
+  },
+  {
+    "id": 5,
+    "name": "MNIST Digits",
+    "desc": "Handwritten digit images (28x28) for digit recognition.",
+    "rows": "70,000",
+    "cols": 785,
+    "type": "Computer Vision",
+    "size": "50 MB",
+    "preview": [
+      [
+        "Label",
+        "Pixel_1",
+        "Pixel_2"
+      ],
+      [
+        "5",
+        "0",
+        "128"
+      ],
+      [
+        "0",
+        "0",
+        "0"
+      ],
+      [
+        "4",
+        "0",
+        "64"
+      ]
+    ]
+  },
+  {
+    "id": 6,
+    "name": "CIFAR-10",
+    "desc": "60K color images in 10 classes for image classification.",
+    "rows": "60,000",
+    "cols": 3073,
+    "type": "Computer Vision",
+    "size": "170 MB",
+    "preview": [
+      [
+        "Label",
+        "R_mean",
+        "G_mean"
+      ],
+      [
+        "Cat",
+        "124",
+        "108"
+      ],
+      [
+        "Dog",
+        "130",
+        "115"
+      ],
+      [
+        "Car",
+        "98",
+        "102"
+      ]
+    ]
+  },
+  {
+    "id": 7,
+    "name": "IMDB Reviews",
+    "desc": "50K movie reviews labeled positive or negative.",
+    "rows": "50,000",
+    "cols": 3,
+    "type": "NLP",
+    "size": "65 MB",
+    "preview": [
+      [
+        "Review",
+        "Sentiment"
+      ],
+      [
+        "Great movie!",
+        "Positive"
+      ],
+      [
+        "Boring plot",
+        "Negative"
+      ],
+      [
+        "Must watch",
+        "Positive"
+      ]
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Spam Email",
+    "desc": "Emails labeled as spam or ham for text classification.",
+    "rows": "5,572",
+    "cols": 2,
+    "type": "NLP",
+    "size": "480 KB",
+    "preview": [
+      [
+        "Message",
+        "Label"
+      ],
+      [
+        "Win a prize!",
+        "Spam"
+      ],
+      [
+        "Meeting at 3pm",
+        "Ham"
+      ],
+      [
+        "Click here now",
+        "Spam"
+      ]
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Stock Market",
+    "desc": "Historical stock prices with OHLCV data.",
+    "rows": "5,200",
+    "cols": 12,
+    "type": "Time Series",
+    "size": "2.1 MB",
+    "preview": [
+      [
+        "Date",
+        "Open",
+        "Close"
+      ],
+      [
+        "2025-01-01",
+        "150.2",
+        "153.8"
+      ],
+      [
+        "2025-01-02",
+        "154.0",
+        "151.5"
+      ],
+      [
+        "2025-01-03",
+        "151.8",
+        "156.2"
+      ]
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Student Performance",
+    "desc": "Academic performance with grades, study hours, and demographics.",
+    "rows": "1,000",
+    "cols": 15,
+    "type": "Classification",
+    "size": "120 KB",
+    "preview": [
+      [
+        "Name",
+        "Math",
+        "Grade"
+      ],
+      [
+        "Ali",
+        "85",
+        "A"
+      ],
+      [
+        "Sara",
+        "72",
+        "B"
+      ],
+      [
+        "Ravi",
+        "91",
+        "A"
+      ]
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Breast Cancer Wisconsin",
+    "desc": "Features computed from breast mass images for diagnosis.",
+    "rows": "569",
+    "cols": 32,
+    "type": "Classification",
+    "size": "24 KB",
+    "preview": [
+      [
+        "Radius",
+        "Texture",
+        "Diagnosis"
+      ],
+      [
+        "17.99",
+        "10.38",
+        "M"
+      ],
+      [
+        "20.57",
+        "17.77",
+        "M"
+      ],
+      [
+        "11.42",
+        "20.38",
+        "B"
+      ]
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Wine Quality",
+    "desc": "Red and white wine physicochemical properties and quality.",
+    "rows": "6,497",
+    "cols": 13,
+    "type": "Classification",
+    "size": "260 KB",
+    "preview": [
+      [
+        "Alcohol",
+        "pH",
+        "Quality"
+      ],
+      [
+        "9.4",
+        "3.51",
+        "5"
+      ],
+      [
+        "9.8",
+        "3.20",
+        "6"
+      ],
+      [
+        "12.8",
+        "3.16",
+        "7"
+      ]
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Heart Disease",
+    "desc": "Patient data for heart disease diagnosis.",
+    "rows": "303",
+    "cols": 14,
+    "type": "Classification",
+    "size": "12 KB",
+    "preview": [
+      [
+        "Age",
+        "Cholesterol",
+        "Target"
+      ],
+      [
+        "63",
+        "233",
+        "1"
+      ],
+      [
+        "37",
+        "250",
+        "1"
+      ],
+      [
+        "41",
+        "204",
+        "0"
+      ]
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Diabetes Prediction",
+    "desc": "Pima Indians diabetes dataset for onset prediction.",
+    "rows": "768",
+    "cols": 9,
+    "type": "Classification",
+    "size": "24 KB",
+    "preview": [
+      [
+        "Glucose",
+        "BMI",
+        "Outcome"
+      ],
+      [
+        "148",
+        "33.6",
+        "1"
+      ],
+      [
+        "85",
+        "26.6",
+        "0"
+      ],
+      [
+        "183",
+        "23.3",
+        "1"
+      ]
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Credit Card Fraud",
+    "desc": "Anonymized credit card transactions for fraud detection.",
+    "rows": "284,807",
+    "cols": 31,
+    "type": "Classification",
+    "size": "150 MB",
+    "preview": [
+      [
+        "Amount",
+        "V1",
+        "Class"
+      ],
+      [
+        "149.62",
+        "-1.36",
+        "0"
+      ],
+      [
+        "2.69",
+        "1.19",
+        "0"
+      ],
+      [
+        "378.66",
+        "-1.34",
+        "1"
+      ]
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Boston Housing",
+    "desc": "Housing values in suburbs of Boston with 13 features.",
+    "rows": "506",
+    "cols": 14,
+    "type": "Regression",
+    "size": "50 KB",
+    "preview": [
+      [
+        "CRIM",
+        "RM",
+        "MEDV"
+      ],
+      [
+        "0.006",
+        "6.575",
+        "24.0"
+      ],
+      [
+        "0.027",
+        "6.421",
+        "21.6"
+      ],
+      [
+        "0.027",
+        "7.185",
+        "34.7"
+      ]
+    ]
+  },
+  {
+    "id": 17,
+    "name": "California Housing",
+    "desc": "California census data for median house value prediction.",
+    "rows": "20,640",
+    "cols": 10,
+    "type": "Regression",
+    "size": "1.4 MB",
+    "preview": [
+      [
+        "MedInc",
+        "HouseAge",
+        "Value"
+      ],
+      [
+        "8.32",
+        "41",
+        "452600"
+      ],
+      [
+        "8.30",
+        "21",
+        "358500"
+      ],
+      [
+        "7.25",
+        "52",
+        "352100"
+      ]
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Auto MPG",
+    "desc": "Automobile fuel consumption prediction dataset.",
+    "rows": "398",
+    "cols": 9,
+    "type": "Regression",
+    "size": "18 KB",
+    "preview": [
+      [
+        "MPG",
+        "Cylinders",
+        "HP"
+      ],
+      [
+        "18",
+        "8",
+        "130"
+      ],
+      [
+        "15",
+        "8",
+        "165"
+      ],
+      [
+        "28",
+        "4",
+        "90"
+      ]
+    ]
+  },
+  {
+    "id": 19,
+    "name": "Energy Efficiency",
+    "desc": "Building energy efficiency for heating and cooling loads.",
+    "rows": "768",
+    "cols": 10,
+    "type": "Regression",
+    "size": "30 KB",
+    "preview": [
+      [
+        "Area",
+        "Height",
+        "Heating"
+      ],
+      [
+        "784",
+        "3.5",
+        "15.55"
+      ],
+      [
+        "808",
+        "3.5",
+        "20.84"
+      ],
+      [
+        "612",
+        "3.5",
+        "12.43"
+      ]
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Sentiment Analysis (Twitter)",
+    "desc": "Tweets labeled with positive, negative, or neutral sentiment.",
+    "rows": "10,500",
+    "cols": 5,
+    "type": "NLP",
+    "size": "4.5 MB",
+    "preview": [
+      [
+        "Text",
+        "Sentiment"
+      ],
+      [
+        "Great product!",
+        "Positive"
+      ],
+      [
+        "Terrible service",
+        "Negative"
+      ],
+      [
+        "It's okay",
+        "Neutral"
+      ]
+    ]
+  },
+  {
+    "id": 21,
+    "name": "News Categories",
+    "desc": "News articles categorized into topics.",
+    "rows": "200,000",
+    "cols": 5,
+    "type": "NLP",
+    "size": "85 MB",
+    "preview": [
+      [
+        "Headline",
+        "Category"
+      ],
+      [
+        "Tech stocks rise",
+        "Business"
+      ],
+      [
+        "New vaccine trial",
+        "Science"
+      ],
+      [
+        "Team wins cup",
+        "Sports"
+      ]
+    ]
+  },
+  {
+    "id": 22,
+    "name": "AG News",
+    "desc": "News topic classification dataset with 4 categories.",
+    "rows": "120,000",
+    "cols": 3,
+    "type": "NLP",
+    "size": "30 MB",
+    "preview": [
+      [
+        "Title",
+        "Description",
+        "Class"
+      ],
+      [
+        "Wall St gains",
+        "Markets up",
+        "Business"
+      ],
+      [
+        "Storm warning",
+        "Weather alert",
+        "Sci/Tech"
+      ]
+    ]
+  },
+  {
+    "id": 23,
+    "name": "SQuAD QA",
+    "desc": "Stanford Question Answering dataset for reading comprehension.",
+    "rows": "100,000",
+    "cols": 4,
+    "type": "NLP",
+    "size": "35 MB",
+    "preview": [
+      [
+        "Context",
+        "Question",
+        "Answer"
+      ],
+      [
+        "Albert Einstein...",
+        "Who developed...?",
+        "Einstein"
+      ],
+      [
+        "The Moon is...",
+        "What orbits...?",
+        "Earth"
+      ]
+    ]
+  },
+  {
+    "id": 24,
+    "name": "Named Entity Recognition",
+    "desc": "Text annotated with entity labels (PER, ORG, LOC).",
+    "rows": "47,959",
+    "cols": 4,
+    "type": "NLP",
+    "size": "8 MB",
+    "preview": [
+      [
+        "Word",
+        "Tag"
+      ],
+      [
+        "Obama",
+        "B-PER"
+      ],
+      [
+        "Google",
+        "B-ORG"
+      ],
+      [
+        "Paris",
+        "B-LOC"
+      ]
+    ]
+  },
+  {
+    "id": 25,
+    "name": "Mall Customers",
+    "desc": "Customer segmentation data from a shopping mall.",
+    "rows": "200",
+    "cols": 5,
+    "type": "Clustering",
+    "size": "4 KB",
+    "preview": [
+      [
+        "Gender",
+        "Age",
+        "Income",
+        "Score"
+      ],
+      [
+        "Male",
+        "19",
+        "15",
+        "39"
+      ],
+      [
+        "Female",
+        "21",
+        "15",
+        "81"
+      ],
+      [
+        "Female",
+        "20",
+        "16",
+        "6"
+      ]
+    ]
+  },
+  {
+    "id": 26,
+    "name": "Handwritten Digits",
+    "desc": "Sklearn digits dataset (8x8 pixel images).",
+    "rows": "1,797",
+    "cols": 65,
+    "type": "Classification",
+    "size": "100 KB",
+    "preview": [
+      [
+        "Pixel_0",
+        "Pixel_32",
+        "Label"
+      ],
+      [
+        "0",
+        "12",
+        "0"
+      ],
+      [
+        "0",
+        "5",
+        "1"
+      ],
+      [
+        "0",
+        "11",
+        "2"
+      ]
+    ]
+  },
+  {
+    "id": 27,
+    "name": "Fashion MNIST",
+    "desc": "28x28 grayscale images of fashion products.",
+    "rows": "70,000",
+    "cols": 785,
+    "type": "Computer Vision",
+    "size": "50 MB",
+    "preview": [
+      [
+        "Label",
+        "Category"
+      ],
+      [
+        "0",
+        "T-shirt"
+      ],
+      [
+        "1",
+        "Trouser"
+      ],
+      [
+        "2",
+        "Pullover"
+      ]
+    ]
+  },
+  {
+    "id": 28,
+    "name": "ImageNet (Subset)",
+    "desc": "Subset of ImageNet with 100 classes for transfer learning.",
+    "rows": "130,000",
+    "cols": 0,
+    "type": "Computer Vision",
+    "size": "5 GB",
+    "preview": [
+      [
+        "Class",
+        "Samples"
+      ],
+      [
+        "Dog",
+        "1300"
+      ],
+      [
+        "Cat",
+        "1300"
+      ],
+      [
+        "Car",
+        "1300"
+      ]
+    ]
+  },
+  {
+    "id": 29,
+    "name": "COCO Dataset",
+    "desc": "Common Objects in Context for detection and segmentation.",
+    "rows": "330,000",
+    "cols": 0,
+    "type": "Computer Vision",
+    "size": "25 GB",
+    "preview": [
+      [
+        "Category",
+        "Instances"
+      ],
+      [
+        "Person",
+        "257K"
+      ],
+      [
+        "Car",
+        "43K"
+      ],
+      [
+        "Chair",
+        "38K"
+      ]
+    ]
+  },
+  {
+    "id": 30,
+    "name": "CelebA Faces",
+    "desc": "200K celebrity face images with 40 attribute annotations.",
+    "rows": "202,599",
+    "cols": 41,
+    "type": "Computer Vision",
+    "size": "1.3 GB",
+    "preview": [
+      [
+        "Image",
+        "Smiling",
+        "Male"
+      ],
+      [
+        "000001.jpg",
+        "1",
+        "0"
+      ],
+      [
+        "000002.jpg",
+        "1",
+        "0"
+      ],
+      [
+        "000003.jpg",
+        "0",
+        "1"
+      ]
+    ]
+  },
+  {
+    "id": 31,
+    "name": "Medical Imaging (X-Ray)",
+    "desc": "Chest X-ray images for pneumonia detection.",
+    "rows": "5,856",
+    "cols": 0,
+    "type": "Medical",
+    "size": "1.2 GB",
+    "preview": [
+      [
+        "Image",
+        "Label"
+      ],
+      [
+        "img001.jpg",
+        "Normal"
+      ],
+      [
+        "img002.jpg",
+        "Pneumonia"
+      ],
+      [
+        "img003.jpg",
+        "Normal"
+      ]
+    ]
+  },
+  {
+    "id": 32,
+    "name": "Face Recognition (LFW)",
+    "desc": "Labeled Faces in the Wild for face verification.",
+    "rows": "13,233",
+    "cols": 0,
+    "type": "Computer Vision",
+    "size": "180 MB",
+    "preview": [
+      [
+        "Person",
+        "Images"
+      ],
+      [
+        "George Bush",
+        "530"
+      ],
+      [
+        "Colin Powell",
+        "236"
+      ],
+      [
+        "Tony Blair",
+        "144"
+      ]
+    ]
+  },
+  {
+    "id": 33,
+    "name": "Loan Default",
+    "desc": "Bank loan data to predict default risk.",
+    "rows": "10,000",
+    "cols": 14,
+    "type": "Classification",
+    "size": "1.2 MB",
+    "preview": [
+      [
+        "Income",
+        "LoanAmt",
+        "Default"
+      ],
+      [
+        "50000",
+        "15000",
+        "No"
+      ],
+      [
+        "30000",
+        "25000",
+        "Yes"
+      ],
+      [
+        "75000",
+        "10000",
+        "No"
+      ]
+    ]
+  },
+  {
+    "id": 34,
+    "name": "Employee Attrition",
+    "desc": "HR analytics data for employee turnover prediction.",
+    "rows": "1,470",
+    "cols": 35,
+    "type": "Classification",
+    "size": "230 KB",
+    "preview": [
+      [
+        "Age",
+        "Department",
+        "Attrition"
+      ],
+      [
+        "41",
+        "Sales",
+        "Yes"
+      ],
+      [
+        "49",
+        "R&D",
+        "No"
+      ],
+      [
+        "37",
+        "R&D",
+        "Yes"
+      ]
+    ]
+  },
+  {
+    "id": 35,
+    "name": "Bank Marketing",
+    "desc": "Direct marketing campaigns of a Portuguese banking institution.",
+    "rows": "45,211",
+    "cols": 17,
+    "type": "Classification",
+    "size": "4.5 MB",
+    "preview": [
+      [
+        "Age",
+        "Job",
+        "Subscribed"
+      ],
+      [
+        "30",
+        "Admin",
+        "No"
+      ],
+      [
+        "33",
+        "Services",
+        "No"
+      ],
+      [
+        "35",
+        "Admin",
+        "Yes"
+      ]
+    ]
+  },
+  {
+    "id": 36,
+    "name": "Flight Delay",
+    "desc": "US domestic flight data for delay prediction.",
+    "rows": "100,000",
+    "cols": 25,
+    "type": "Classification",
+    "size": "15 MB",
+    "preview": [
+      [
+        "Airline",
+        "Origin",
+        "Delayed"
+      ],
+      [
+        "AA",
+        "JFK",
+        "Yes"
+      ],
+      [
+        "UA",
+        "LAX",
+        "No"
+      ],
+      [
+        "DL",
+        "ATL",
+        "No"
+      ]
+    ]
+  },
+  {
+    "id": 37,
+    "name": "Mushroom Classification",
+    "desc": "Physical characteristics of mushrooms: edible or poisonous.",
+    "rows": "8,124",
+    "cols": 23,
+    "type": "Classification",
+    "size": "375 KB",
+    "preview": [
+      [
+        "CapShape",
+        "Odor",
+        "Class"
+      ],
+      [
+        "Convex",
+        "Pungent",
+        "Poisonous"
+      ],
+      [
+        "Bell",
+        "Almond",
+        "Edible"
+      ],
+      [
+        "Flat",
+        "None",
+        "Edible"
+      ]
+    ]
+  },
+  {
+    "id": 38,
+    "name": "Geospatial Data",
+    "desc": "GPS coordinates with density clustering labels.",
+    "rows": "50,000",
+    "cols": 5,
+    "type": "Clustering",
+    "size": "3.2 MB",
+    "preview": [
+      [
+        "Lat",
+        "Lon",
+        "Cluster"
+      ],
+      [
+        "40.71",
+        "-74.01",
+        "1"
+      ],
+      [
+        "34.05",
+        "-118.24",
+        "2"
+      ],
+      [
+        "41.88",
+        "-87.63",
+        "3"
+      ]
+    ]
+  },
+  {
+    "id": 39,
+    "name": "Gene Expression",
+    "desc": "Microarray gene expression profiles for cancer research.",
+    "rows": "801",
+    "cols": 20531,
+    "type": "Bioinformatics",
+    "size": "65 MB",
+    "preview": [
+      [
+        "Gene_1",
+        "Gene_2",
+        "Label"
+      ],
+      [
+        "0.92",
+        "1.05",
+        "ALL"
+      ],
+      [
+        "0.45",
+        "0.78",
+        "AML"
+      ],
+      [
+        "1.12",
+        "0.92",
+        "ALL"
+      ]
+    ]
+  },
+  {
+    "id": 40,
+    "name": "Image Segmentation",
+    "desc": "Outdoor images with pixel-level class annotations.",
+    "rows": "2,310",
+    "cols": 19,
+    "type": "Computer Vision",
+    "size": "50 KB",
+    "preview": [
+      [
+        "Region",
+        "Centroid_X",
+        "Class"
+      ],
+      [
+        "1",
+        "128",
+        "Sky"
+      ],
+      [
+        "2",
+        "64",
+        "Grass"
+      ],
+      [
+        "3",
+        "200",
+        "Cement"
+      ]
+    ]
+  },
+  {
+    "id": 41,
+    "name": "WebText Corpus",
+    "desc": "Large web text corpus for language model training.",
+    "rows": "8,000,000",
+    "cols": 1,
+    "type": "NLP",
+    "size": "40 GB",
+    "preview": [
+      [
+        "Text"
+      ],
+      [
+        "The history of..."
+      ],
+      [
+        "In 2025, scientists..."
+      ],
+      [
+        "Machine learning is..."
+      ]
+    ]
+  },
+  {
+    "id": 42,
+    "name": "Wikipedia Corpus",
+    "desc": "Wikipedia article text for word embeddings.",
+    "rows": "6,000,000",
+    "cols": 1,
+    "type": "NLP",
+    "size": "16 GB",
+    "preview": [
+      [
+        "Article"
+      ],
+      [
+        "Albert Einstein was..."
+      ],
+      [
+        "Python is a programming..."
+      ],
+      [
+        "The solar system..."
+      ]
+    ]
+  },
+  {
+    "id": 43,
+    "name": "CartPole (OpenAI Gym)",
+    "desc": "Reinforcement learning environment data for pole balancing.",
+    "rows": "10,000",
+    "cols": 5,
+    "type": "Reinforcement Learning",
+    "size": "500 KB",
+    "preview": [
+      [
+        "Position",
+        "Velocity",
+        "Action"
+      ],
+      [
+        "0.02",
+        "0.03",
+        "1"
+      ],
+      [
+        "0.05",
+        "-0.01",
+        "0"
+      ],
+      [
+        "-0.03",
+        "0.04",
+        "1"
+      ]
+    ]
+  },
+  {
+    "id": 44,
+    "name": "Atari Games",
+    "desc": "Frame data from Atari game environments for DQN training.",
+    "rows": "1,000,000",
+    "cols": 0,
+    "type": "Reinforcement Learning",
+    "size": "2 GB",
+    "preview": [
+      [
+        "Game",
+        "Frames",
+        "Score"
+      ],
+      [
+        "Breakout",
+        "10K",
+        "400"
+      ],
+      [
+        "Pong",
+        "8K",
+        "21"
+      ],
+      [
+        "SpaceInvaders",
+        "12K",
+        "1500"
+      ]
+    ]
+  },
+  {
+    "id": 45,
+    "name": "COVID-19 Dataset",
+    "desc": "Global COVID-19 cases, deaths, and vaccination data.",
+    "rows": "200,000",
+    "cols": 15,
+    "type": "Time Series",
+    "size": "25 MB",
+    "preview": [
+      [
+        "Country",
+        "Date",
+        "Cases"
+      ],
+      [
+        "India",
+        "2025-01-01",
+        "1200"
+      ],
+      [
+        "USA",
+        "2025-01-01",
+        "3500"
+      ],
+      [
+        "UK",
+        "2025-01-01",
+        "800"
+      ]
+    ]
+  },
+  {
+    "id": 46,
+    "name": "Air Quality",
+    "desc": "Air pollution data with PM2.5, PM10, and AQI.",
+    "rows": "43,824",
+    "cols": 15,
+    "type": "Time Series",
+    "size": "3.5 MB",
+    "preview": [
+      [
+        "Date",
+        "PM2.5",
+        "AQI"
+      ],
+      [
+        "2025-01-01",
+        "35",
+        "72"
+      ],
+      [
+        "2025-01-02",
+        "42",
+        "89"
+      ],
+      [
+        "2025-01-03",
+        "28",
+        "61"
+      ]
+    ]
+  },
+  {
+    "id": 47,
+    "name": "Uber Rides",
+    "desc": "Uber pickup data in New York City.",
+    "rows": "4,534,327",
+    "cols": 6,
+    "type": "Geospatial",
+    "size": "120 MB",
+    "preview": [
+      [
+        "Date",
+        "Lat",
+        "Lon"
+      ],
+      [
+        "2025-01-01",
+        "40.74",
+        "-73.98"
+      ],
+      [
+        "2025-01-01",
+        "40.76",
+        "-73.97"
+      ],
+      [
+        "2025-01-02",
+        "40.68",
+        "-73.95"
+      ]
+    ]
+  },
+  {
+    "id": 48,
+    "name": "Netflix Movies",
+    "desc": "Netflix titles with genres, ratings, and release year.",
+    "rows": "8,807",
+    "cols": 12,
+    "type": "Recommendation",
+    "size": "3.5 MB",
+    "preview": [
+      [
+        "Title",
+        "Genre",
+        "Rating"
+      ],
+      [
+        "Inception",
+        "Sci-Fi",
+        "9.0"
+      ],
+      [
+        "Friends",
+        "Comedy",
+        "8.5"
+      ],
+      [
+        "Dark",
+        "Thriller",
+        "8.8"
+      ]
+    ]
+  },
+  {
+    "id": 49,
+    "name": "Spotify Tracks",
+    "desc": "Audio features of Spotify tracks for music analysis.",
+    "rows": "114,000",
+    "cols": 21,
+    "type": "Recommendation",
+    "size": "18 MB",
+    "preview": [
+      [
+        "Track",
+        "Artist",
+        "Danceability"
+      ],
+      [
+        "Blinding Lights",
+        "The Weeknd",
+        "0.51"
+      ],
+      [
+        "Shape of You",
+        "Ed Sheeran",
+        "0.82"
+      ],
+      [
+        "Bad Guy",
+        "Billie Eilish",
+        "0.70"
+      ]
+    ]
+  },
+  {
+    "id": 50,
+    "name": "E-Commerce Transactions",
+    "desc": "Online retail transaction data for market basket analysis.",
+    "rows": "541,909",
+    "cols": 8,
+    "type": "Association",
+    "size": "45 MB",
+    "preview": [
+      [
+        "InvoiceNo",
+        "Product",
+        "Quantity"
+      ],
+      [
+        "536365",
+        "Candle",
+        "6"
+      ],
+      [
+        "536365",
+        "Bag",
+        "8"
+      ],
+      [
+        "536366",
+        "Mug",
+        "2"
+      ]
+    ]
+  }
+]

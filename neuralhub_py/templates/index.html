@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}NeuralHub — Explore ML{% endblock %}
+{% block content %}
+<div class="min-h-screen bg-background flex flex-col">
+  <section class="relative overflow-hidden py-24 md:py-36">
+    <div class="absolute inset-0 opacity-30" style="background: radial-gradient(ellipse at 50% 0%, hsl(187 94% 43% / 0.15), transparent 70%)"></div>
+    <div class="container mx-auto px-4 text-center relative z-10">
+      <span class="inline-block px-4 py-1.5 mb-6 text-xs font-medium rounded-full border border-primary/30 text-primary bg-primary/5">AI & Machine Learning Platform</span>
+      <h1 class="font-display text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
+        Explore, Build &<br />
+        <span class="gradient-text">Deploy ML Models</span>
+      </h1>
+      <p class="text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto mb-10">
+        Train models, explore datasets, and compete with AI enthusiasts. Your one-stop platform for machine learning.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="{{ url_for('models') }}" class="inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium h-11 px-8 bg-primary text-primary-foreground hover:bg-primary/90">
+          Explore Models <i data-lucide="arrow-right" class="h-4 w-4"></i>
+        </a>
+        <a href="{{ url_for('competitions') }}" class="inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium h-11 px-8 border border-border bg-background hover:bg-secondary">
+          Join Competitions
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 border-y border-border">
+    <div class="container mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8">
+      <div class="text-center">
+        <i data-lucide="cpu" class="h-8 w-8 text-primary mx-auto mb-3"></i>
+        <p class="font-display text-3xl font-bold">{{ n_models }}</p>
+        <p class="text-muted-foreground text-sm">ML Models</p>
+      </div>
+      <div class="text-center">
+        <i data-lucide="database" class="h-8 w-8 text-primary mx-auto mb-3"></i>
+        <p class="font-display text-3xl font-bold">{{ n_datasets }}</p>
+        <p class="text-muted-foreground text-sm">Datasets</p>
+      </div>
+      <div class="text-center">
+        <i data-lucide="trophy" class="h-8 w-8 text-primary mx-auto mb-3"></i>
+        <p class="font-display text-3xl font-bold">5+</p>
+        <p class="text-muted-foreground text-sm">Competitions</p>
+      </div>
+      <div class="text-center">
+        <i data-lucide="users" class="h-8 w-8 text-primary mx-auto mb-3"></i>
+        <p class="font-display text-3xl font-bold">1K+</p>
+        <p class="text-muted-foreground text-sm">Users</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="container mx-auto px-4">
+      <div class="flex items-center justify-between mb-10">
+        <div>
+          <h2 class="font-display text-3xl font-bold">AI Models</h2>
+          <p class="text-muted-foreground mt-2">Pre-trained models ready to use</p>
+        </div>
+        <a href="{{ url_for('models') }}" class="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline px-4 py-2">View All <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+        {% for m in preview_models %}
+        <div class="p-6 rounded-xl bg-card border border-border hover:border-primary/40 transition-all group cursor-pointer">
+          <i data-lucide="brain" class="h-8 w-8 text-primary mb-4 group-hover:scale-110 transition-transform"></i>
+          <h3 class="font-display font-semibold text-lg mb-1">{{ m.name }}</h3>
+          <p class="text-muted-foreground text-sm">{{ m.desc }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 bg-secondary/30">
+    <div class="container mx-auto px-4">
+      <div class="flex items-center justify-between mb-10">
+        <div>
+          <h2 class="font-display text-3xl font-bold">Datasets</h2>
+          <p class="text-muted-foreground mt-2">Curated datasets for your projects</p>
+        </div>
+        <a href="{{ url_for('datasets') }}" class="inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline px-4 py-2">View All <i data-lucide="arrow-right" class="h-4 w-4"></i></a>
+      </div>
+      <div class="grid md:grid-cols-3 gap-4">
+        {% for d in preview_datasets %}
+        <div class="p-6 rounded-xl bg-card border border-border hover:border-primary/40 transition-all">
+          <i data-lucide="database" class="h-6 w-6 text-primary mb-3"></i>
+          <h3 class="font-display font-semibold mb-2">{{ d.name }}</h3>
+          <div class="flex gap-3 text-xs text-muted-foreground">
+            <span class="px-2 py-1 rounded bg-secondary">{{ d.rows }} rows</span>
+            <span class="px-2 py-1 rounded bg-secondary">{{ d.type }}</span>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20">
+    <div class="container mx-auto px-4 text-center">
+      <i data-lucide="trophy" class="h-12 w-12 text-primary mx-auto mb-4"></i>
+      <h2 class="font-display text-3xl font-bold mb-3">AI Competitions</h2>
+      <p class="text-muted-foreground max-w-xl mx-auto mb-8">
+        Test your skills, compete with others, and climb the leaderboard.
+      </p>
+      <a href="{{ url_for('competitions') }}" class="inline-flex items-center justify-center gap-2 rounded-md text-sm font-medium h-11 px-8 bg-primary text-primary-foreground hover:bg-primary/90">
+        View Competitions <i data-lucide="arrow-right" class="h-4 w-4"></i>
+      </a>
+    </div>
+  </section>
+</div>
+{% endblock %}
